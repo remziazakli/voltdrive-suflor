@@ -231,6 +231,18 @@ body.widest #script{cursor:default}
 #script.moving .word{cursor:grabbing}
 #clearWords{margin-top:14px;width:100%;white-space:normal}
 #demoText .word{touch-action:pan-y}
+
+.breath{display:inline-block;margin-left:.23em;vertical-align:.045em;font:700 .86em/1 "Segoe UI",Arial,sans-serif;letter-spacing:.015em;color:#ffce78;white-space:nowrap}
+.breath::after{content:attr(data-sign)}
+.breath.long{color:#ffae64}
+#lines div:not(:first-child) .breath{opacity:.83}
+#demoText .beat{display:inline-block;white-space:nowrap}
+#guide{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;color:#b5bec9;font-size:12px}
+#guide b{font-size:15px;color:#ffca7c;margin-right:4px}
+#guide b.deep{color:#ffae64}
+#pauseToggle{accent-color:var(--hi);height:17px;width:17px;margin:0 8px 0 0}
+#prefs .pauseCheck{display:flex;align-items:center;cursor:pointer}
+@media(max-height:640px),(max-width:480px) and (max-height:740px){#guide{display:none}}
 </style></head>
 <body>
 <div class="top">
@@ -261,6 +273,7 @@ body.widest #script{cursor:default}
 <div id="camArt"><i data-i="cam"></i><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
 <h2 id="emptyTitle">Çekime hazırlan</h2><p id="emptyTip">Yukarıda bir kelimeye dokun, okunuşunu gör. Yazılar videoya girmez.</p>
 <button class="green" id="open"><i data-i="cam"></i>Kamerayı aç</button>
+<div id="guide"><span><b>/</b> Kısa es</span><span><b class="deep">//</b> Uzun es</span></div>
 </div>
 <div id="demoText" lang="en" hidden></div><div id="count" hidden></div>
 <div class="pair" id="bottomHud"><span class="badge" id="role"></span><div class="flex"><span id="camInfo" class="badge" hidden></span><span class="badge" title="Mikrofon seviyesi"><i data-i="mic"></i><span id="micBars"><div id="level"></div></span></span></div></div>
@@ -284,6 +297,7 @@ body.widest #script{cursor:default}
 </main>
 <dialog id="manual"><div class="pair"><h2>Nasıl çekilir?</h2><button class="clear ico dismiss" aria-label="Kapat"><i data-i="x"></i></button></div>
 <p><strong>1. Adını seç.</strong> Her oyuncunun 11 repliği var. Her replik ayrı kaydedilir. Sahne değiştiğinde ekrandaki rolü kontrol et.</p>
+<p><strong>Es işaretleri</strong> &nbsp; / kısa bir duraklama, // ise biraz daha uzun bir duraklama önerir. Bu işaretleri seslendirme. Satır değiştiğinde işaret yoksa konuşmaya devam et. İşaretleri ayarlardan gizleyebilirsin.</p>
 <p><strong>Kelime seçimi.</strong> İngilizce modunda zorlandığın kelimeye dokun. Sadece seçtiğin kelime Türkçe harflerle yeşil görünür. Tekrar dokunarak eski hâline dönebilirsin. Türkçe okunuş modunda dokunursan o kelimenin İngilizcesini görürsün. Seçimler bu tarayıcıda saklanır. Ayarlardan o repliğin seçimlerini sıfırlayabilirsin.</p>
 <p><strong>2. Kamerayı hizala.</strong> Tam ekrana geç. Yeşil işareti kameranın altına getirmek için yazıyı yatay sürükle. Çift tıklayarak ortalayabilirsin. Satıra daha çok kelime sığdırmak için Tam genişlik seçeneğini kullan. Ön izleme aynalıdır. Kayıt düz çıkar.</p>
 <p><strong>3. Prova yap.</strong> Üstteki satırı oku. Türkçe okunuş, İngilizce telaffuzu Türkçe harflerle yaklaşık olarak gösterir. İkisi seçeneğinde okunuşun altında İngilizce metni görürsün. Çekimde bu iki satırdan yalnızca birini seslendir. Hızı kelime/dakika olarak ayarla. P ile yazıyı duraklatabilirsin. ↑ ve ↓ satır değiştirir. Yazı dursa bile kayıt sürer.</p>
@@ -296,6 +310,7 @@ body.widest #script{cursor:default}
 <label for="camera">Kamera</label><select id="camera"></select><label for="microphone">Mikrofon</label><select id="microphone"></select>
 <p>Aygıt adlarını görmek için önce kamerayı aç. Hedef görüntü 1280 × 720, 30 kare/sn. Tarayıcı desteklerse MP4 kaydedilir.</p>
 <label for="pos">Yazının yatay konumu</label><div class="flex"><input class="grow" type="range" min="-100" max="100" value="0" id="pos" style="accent-color:var(--hi)"><button id="center">Ortala</button></div>
+<label class="pauseCheck"><input type="checkbox" id="pauseToggle" checked>Es işaretlerini göster</label>
 <button id="clearWords">Bu replikteki kelime seçimlerini sıfırla</button>
 <div class="row"><button class="help">Yardım</button><button class="green" id="apply">Uygula</button></div></dialog>
 <dialog id="review"><div class="pair"><h2 id="reviewTitle">Çekim</h2><button class="clear ico dismiss" aria-label="Kapat"><i data-i="x"></i></button></div>
@@ -400,7 +415,13 @@ viewMode=({okunus:'tr',ikisi:'both',ingilizce:'en'})[requestedMode]||get('readMo
 if(!['tr','both','en'].includes(viewMode))viewMode='both';
 if(!['normal','wide','max'].includes(widthMode))widthMode='wide';
 $('widthMode').value=widthMode;
+const shortPauses=[[16,25,29],[7],[9],[3,24,28],[],[0,7,17],[],[12,23],[],[6,29],[],[],[3,14,33],[],[3,17,30,35],[],[12,22,29],[],[9,24],[],[15,22],[15]];
+const beats=script.map((s,j)=>s.txt.split(' ').map((word,i)=>shortPauses[j].includes(i)?1:/[.?!]$/.test(word)?2:0));
+let showBreaths=get('showBreaths',true)!==false;
+$('pauseToggle').checked=showBreaths;
+$('pauseToggle').onchange=e=>{showBreaths=e.target.checked;set('showBreaths',showBreaths);layout()};
 function layout(){
+ $('guide').hidden=!showBreaths;
  const anchor=(rowStart[idx]||0)+elapsed*wpm/60000;
  document.documentElement.style.setProperty('--fs',font+'px');
  $('fontVal').textContent=font;$('speedVal').textContent=wpm+' kel/dk';
@@ -412,7 +433,9 @@ function layout(){
  let room=full-(full>1230?455:full>850?294:20);
  let max=widthMode==='max'?full-24:widthMode==='wide'?Math.min(1240,room):Math.min(size*14,550,room*.78);
  let en=cur.txt.split(' '),tr=pronounce[cur.id-1].split(' '),n=en.length;
- const width=(i,j)=>Math.max(ctx.measureText(en.slice(i,j).join(' ')).width,ctx.measureText(tr.slice(i,j).join(' ')).width);
+ const pauses=beats[cur.id-1],pad=[0];
+ for(let mark of pauses)pad.push(pad.at(-1)+(showBreaths&&mark?size*(mark===1 ? .64:1.02):0));
+ const width=(i,j)=>Math.max(ctx.measureText(en.slice(i,j).join(' ')).width,ctx.measureText(tr.slice(i,j).join(' ')).width)+pad[j]-pad[i];
  chunks=[];chunksTR=[];rowStart=[];
  let start=0;
  while(start<n){
@@ -420,8 +443,8 @@ function layout(){
   while(end<n&&width(start,end+1)<=max)end++;
   if(end<n){
    const min=Math.ceil((end-start)*.70);
-   for(let j=end;j>=start+min;j--){if(/[?.!]$/.test(en[j-1])){end=j;break}}
-   while(end-start>=4&&!/[.!?]$/.test(en[end-1])&&(end===n-1||/^(a|an|the|to|and|my|our|for|with|in|at|of|your|on|from)$/i.test(en[end-1])))end--;
+   for(let j=end;j>=start+min;j--){if(showBreaths?pauses[j-1]:/[?.!]$/.test(en[j-1])){end=j;break}}
+   while(end-start>=4&&!(showBreaths&&pauses[end-1])&&!/[.!?]$/.test(en[end-1])&&(end===n-1||/^(a|an|the|to|and|my|our|for|with|in|at|of|your|on|from)$/i.test(en[end-1])))end--;
   }
   rowStart.push(start);chunks.push(en.slice(start,end).join(' '));chunksTR.push(tr.slice(start,end).join(' '));start=end
  }
@@ -461,7 +484,13 @@ function fillWords(container,k,lang){
   btn.lang=on?other:lang;btn.textContent=data[btn.lang][i];
   btn.setAttribute('aria-pressed',String(on));
   btn.title=(on?lang:other)==='tr'?'Okunuşu göster':'İngilizcesini göster';
-  fragment.append(btn)
+  const pause=beats[cur.id-1][i];
+  if(!showBreaths||!pause){fragment.append(btn);continue}
+  const wrap=document.createElement('span'),cue=document.createElement('span');
+  wrap.className='beat';cue.className='breath'+(pause===2?' long':'');
+  cue.dataset.sign=pause===2?'//':'/';cue.setAttribute('aria-hidden','true');
+  cue.title=pause===2?'Biraz daha uzun es ver':'Kısa es ver';
+  wrap.append(btn,cue);fragment.append(wrap)
  }
  container.append(fragment)
 }
