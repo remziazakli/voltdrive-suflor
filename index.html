@@ -137,6 +137,88 @@ body.busy #rail,body.busy .brand,body.busy .tools{opacity:.48}
 @media(max-width:850px){#rail .railhead{flex-wrap:wrap}.serialRow{width:100%;margin:0}.serialRow small{display:inline;margin-left:5px}#rail{height:435px}}
 @media(max-height:600px){.serialRow small{display:none}#rail{min-height:305px}#main{min-height:315px}#studio{gap:5px}#empty h2,#empty p{display:none}.railhead{padding:8px}.serialRow{margin-top:4px}.railfoot{padding:6px}#bar{padding:2px;min-height:36px}}
 @media(max-width:380px){#actions button{font-size:12px;padding:0 6px}.serialRow small{font-size:10px}}
+
+#readModes{display:flex;gap:2px;border:1px solid #363e48;padding:3px;border-radius:9px;background:#090c10}
+#readModes button{background:transparent;font-size:12.5px;min-height:27px;padding:0 11px;border:0;border-radius:6px;color:#bac5d2}
+#readModes button[aria-pressed=true]{background:#c1f978;color:#142008}
+#readModes button:hover:not([aria-pressed=true]){background:#26313b}
+#widthMode{font:600 12.5px 'Segoe UI',sans-serif;min-height:34px;padding:0 7px;max-width:136px}
+#bar{gap:10px}
+#lines div{display:flex;justify-content:center;align-items:center}
+#lines div[lang=tr]:first-child,#demoText strong[lang=tr]{color:#d6ffa2}
+#lines.both div:nth-child(2){font-size:.82em;height:1.43em;color:#c5ccd6;font-weight:500}
+#lines.both div:nth-child(3){font-size:.86em;height:1.36em;color:#859180}
+#lines div:nth-child(3){color:#778292}
+#lines div:nth-child(2){color:#a4afbf}
+#demoText span[lang=en].hint{display:block;font-size:.8em;margin-bottom:.28em;color:#afb8c5}
+#demoText .unit{display:block}
+body.widest .brand,body.widest .tools{display:none}
+body.widest #mobile{display:flex!important}
+body.widest #script{cursor:default}
+#bar{flex-wrap:wrap}
+@media(min-width:851px) and (max-width:1230px){
+ .brand div:last-child,.tools span{display:none}.tools button{width:35px}.brand,.tools{top:12px}
+ #bar{gap:4px;padding-inline:4px}#bar .divider{display:none}.ctrl{gap:1px}#bar .ctrl button{width:28px}
+ #readModes button{padding:0 8px}#bar #flow{min-width:84px;width:auto}#speedVal{min-width:68px}
+}
+@media(min-width:851px) and (max-width:980px){
+ #bar #flow span{display:none}#bar #flow{min-width:30px}#bar .ctrl button{width:26px}#fontVal{min-width:24px}#meterPos{min-width:37px}
+ #bar #mobile{gap:2px}#widthMode{max-width:120px}#bar #readModes button{padding:0 7px}
+}
+@media(max-width:850px){
+ #bar{gap:4px 8px;padding:5px}#bar .divider{display:none}
+ #readModes{order:-2}#widthMode{order:-1}#readModes button{font-size:12px;padding:0 8px}
+ #bar .ctrl{gap:0}#bar #flow{min-width:28px;width:auto}#mobile button{width:30px}
+}
+@media(max-width:720px){
+ #bar:before{content:"";flex-basis:100%;height:0}
+ #bar{row-gap:2px;column-gap:4px}#bar .ctrl{order:1}#bar #flow span{display:none}
+ #bar .ctrl button{width:26px}#bar #flow{min-width:25px}#meterPos{min-width:37px}
+ #lines{font-size:min(var(--fs),5.95vw)}#script{height:calc(min(var(--fs),5.95vw)*3.52 + 10px)}
+}
+@media(max-width:565px){
+ #bar #mobile{order:-1}#widthMode{font-size:11px;width:93px;padding:0 3px}#readModes button{font-size:11.5px;padding:0 6px}
+ #bar #mobile button{width:23px}#bar{padding-inline:2px}
+}
+@media(max-width:380px){
+ #bar #mobile .settings{display:none}#readModes button{font-size:11px;padding:0 4px}
+ #bar #mobile button{width:22px}#widthMode{width:86px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #bar{padding-block:1px;gap:2px}#bar:before{display:none}
+ #bar #flow span{display:none}#bar #flow{min-width:24px}#bar .ctrl button{width:23px}
+ #bar .ctrl{gap:0}#bar #mobile{display:none!important}#bar .divider{display:none}
+ #readModes button{font-size:11px;padding:0 5px}#widthMode{font-size:11px;width:94px}
+ #lines{font-size:min(var(--fs),7.2dvh)}#script{height:calc(min(var(--fs),7.2dvh)*2.37 + 10px)}
+ #main{margin-block:5px;min-height:245px;height:calc(100dvh - min(var(--fs),7.2dvh)*2.37 - 72px)}
+ #rail{min-height:235px}#screen{min-height:160px}#rail .railhead{padding:6px}
+ #bar #fontVal{min-width:20px}#bar #meterPos{min-width:38px}
+}
+
+#bar #readModes button{width:auto}
+@media(max-width:420px){
+ #bar #readModes button{font-size:11.5px;padding:0 4px}
+ #bar #mobile button{padding:0;width:22px}
+ #bar #widthMode{width:87px;padding:0 1px;font-size:11px}
+ #bar{column-gap:3px}
+}
+@media(max-width:366px){#bar #mobile button{width:20px}#bar #readModes button{padding:0 3px;font-size:11px}}
+@media(orientation:landscape) and (max-height:520px){
+ #rail,#studio{height:100%;min-height:0}
+ #main{grid-template-rows:minmax(0,1fr);height:calc(100dvh - min(var(--fs),7.2dvh)*2.37 - 69px);min-height:227px}
+ #screen{height:auto;min-height:145px}
+ #bottomHud{bottom:5px}#hud{top:5px}
+ #actions{gap:3px}#actions button{font-size:12px;min-width:0;min-height:32px;height:32px}
+ #actions button.ico{width:31px}
+ #bar #readModes button{font-size:11.5px;padding-inline:5px}
+ #bar #flow{min-width:22px;padding:0}#bar .ctrl button{width:22px}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:710px){
+ #bar #rewind,#bar #fontVal{display:none}#bar #readModes button{padding:0 3px;font-size:11px}
+ #bar #widthMode{width:84px}#main{grid-template-columns:1fr 200px;gap:6px}
+ #rail .railhead .pair{display:none}
+}
+
 </style></head>
 <body>
 <div class="top">
@@ -146,6 +228,7 @@ body.busy #rail,body.busy .brand,body.busy .tools{opacity:.48}
 <div id="track"><div id="fill"></div></div>
 </div>
 <div id="bar" class="flex">
+<div id="readModes" role="group" aria-label="Okuma modu"><button data-mode="en">İngilizce</button><button data-mode="tr" title="Türkçe harflerle yaklaşık okunuş">Türkçe okunuş</button><button data-mode="both" title="Okunuş üstte, İngilizce altta">İkisi</button></div><select id="widthMode" aria-label="Metin genişliği" title="Metin genişliği"><option value="normal">Dar</option><option value="wide">Geniş</option><option value="max">Tam genişlik</option></select><div class="divider"></div>
 <div class="ctrl"><button id="back" title="Önceki satır (↑)" aria-label="Önceki satır"><i data-i="up"></i></button><span id="meterPos"></span><button id="forward" title="Sonraki satır (↓)" aria-label="Sonraki satır"><i data-i="down"></i></button><button id="rewind" title="Metni başa sar (Home)" aria-label="Metni başa sar"><i data-i="again"></i></button></div>
 <div class="divider"></div><div class="ctrl"><button id="flow" title="Yazıyı otomatik veya elle ilerlet (P)"></button></div>
 <div class="divider"></div><div class="ctrl">
@@ -189,8 +272,8 @@ body.busy #rail,body.busy .brand,body.busy .tools{opacity:.48}
 </main>
 <dialog id="manual"><div class="pair"><h2>Nasıl çekilir?</h2><button class="clear ico dismiss" aria-label="Kapat"><i data-i="x"></i></button></div>
 <p><strong>1. Adını seç.</strong> Her oyuncunun 11 repliği var. Her replik ayrı kaydedilir. Sahne değiştiğinde ekrandaki rolü kontrol et.</p>
-<p><strong>2. Kamerayı hizala.</strong> Tam ekrana geç. Yeşil işareti kameranın altına getirmek için yazıyı yatay sürükle. Çift tıklayarak ortalayabilirsin. Ön izleme aynalıdır. Kayıt düz çıkar.</p>
-<p><strong>3. Prova yap.</strong> Beyaz satırı oku. Hızı kelime/dakika olarak ayarla. P ile yazıyı duraklatabilirsin. ↑ ve ↓ satır değiştirir. Yazı dursa bile kayıt sürer.</p>
+<p><strong>2. Kamerayı hizala.</strong> Tam ekrana geç. Yeşil işareti kameranın altına getirmek için yazıyı yatay sürükle. Çift tıklayarak ortalayabilirsin. Satıra daha çok kelime sığdırmak için Tam genişlik seçeneğini kullan. Ön izleme aynalıdır. Kayıt düz çıkar.</p>
+<p><strong>3. Prova yap.</strong> Üstteki satırı oku. Türkçe okunuş, İngilizce telaffuzu Türkçe harflerle yaklaşık olarak gösterir. İkisi seçeneğinde okunuşun altında İngilizce metni görürsün. Çekimde bu iki satırdan yalnızca birini seslendir. Hızı kelime/dakika olarak ayarla. P ile yazıyı duraklatabilirsin. ↑ ve ↓ satır değiştirir. Yazı dursa bile kayıt sürer.</p>
 <p><strong>4. Kayıt başlat.</strong> Üç saniyelik sayımdan sonra konuş. Son sözünden sonra bir saniye bekle ve Boşluk tuşuyla bitir. İlk çekimi izleyerek mikrofonunu kontrol et.</p>
 <p><strong>Seri çekim.</strong> Açıp Kayıt başlat’a basarsan seçtiğin replikten sahne sonuna kadar devam eder. Yazı bittiğinde kayıt yaklaşık bir buçuk saniye daha sürer. Üç saniyelik geri sayımın ardından sıradaki replik başlar. Yetişemezsen P ile yazıyı durdur. Boşluk tuşuyla seriyi bitirebilirsin. Önce prova yaparak hızı ayarla.</p>
 <p><strong>5. İndir.</strong> Çekimler bu tarayıcıda tutulur. Silinme riskine karşı ZIP dosyasını indir. Her repliğin seçili çekimi, mülakat sırasına göre numaralanır. İki kişinin kliplerini sıraya dizip tek videoda birleştirebilirsin.</p>
@@ -224,6 +307,7 @@ trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7'
 const $=id=>document.getElementById(id),all=sel=>Array.from(document.querySelectorAll(sel)),icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
 all('[data-i]').forEach(e=>e.outerHTML=icon(e.dataset.i));
 const script=[{"sc":1,"id":1,"p":"R","txt":"Good morning, Asaf. Welcome to VoltDrive Automotive Electronics. I’m the hiring manager. We design battery management systems for electric vehicles. We’re looking for an electronics engineer to develop control software and a summer intern to help test our circuits."},{"sc":1,"id":2,"p":"A","txt":"Good morning. Thanks for inviting me. I’m Asaf, and I have a degree in electrical and electronics engineering. I’m here for the engineering position."},{"sc":1,"id":3,"p":"R","txt":"Could you tell me about a project you worked on and your role in it?"},{"sc":1,"id":4,"p":"A","txt":"For my final project, two classmates and I built a battery management system. I wrote the software for the microcontroller. It read the battery temperature, controlled a cooling fan and sent data to a display over the CAN bus."},{"sc":1,"id":5,"p":"R","txt":"Did anything go wrong during testing?"},{"sc":1,"id":6,"p":"A","txt":"Yes. Every time we switched on the inverter, a temperature warning appeared on the display. The fan started, but a separate thermometer showed no change."},{"sc":1,"id":7,"p":"R","txt":"How did you find out what was causing the warning?"},{"sc":1,"id":8,"p":"A","txt":"I checked the sensor signal with an oscilloscope. I saw short voltage spikes whenever the inverter was running. The software was reading those spikes as a rise in temperature."},{"sc":1,"id":9,"p":"R","txt":"How did you fix it?"},{"sc":1,"id":10,"p":"A","txt":"I added a resistor and a capacitor to filter out the noise. Then I repeated the test. The false alarms stopped. I also tested the sensor at a higher temperature to make sure the fan still started when it should."},{"sc":1,"id":11,"p":"R","txt":"That last check is important. Thanks, Asaf. We’ll be in touch soon."},{"sc":2,"id":12,"p":"A","txt":"Good morning, Remzi. I lead the test team at VoltDrive. What made you apply for our summer internship?"},{"sc":2,"id":13,"p":"R","txt":"Good morning. I’m Remzi, a third-year electrical and electronics engineering student. I enjoy building circuits, but I’ve only tested them in the university lab. I’d like to see how your team checks a circuit before it goes into an electric car."},{"sc":2,"id":14,"p":"A","txt":"Which lab project prepared you best for that kind of work?"},{"sc":2,"id":15,"p":"R","txt":"In our microprocessors lab, my partner and I built an automatic night light. My partner built the circuit, and I wrote the code in C. The microcontroller read a light sensor and switched on an LED when the room got dark."},{"sc":2,"id":16,"p":"A","txt":"What happened when you tested it?"},{"sc":2,"id":17,"p":"R","txt":"The LED flickered under steady light. I checked the connections with a multimeter and found a loose ground wire. After I fixed it, we tested the circuit again. This time, the LED only came on in the dark."},{"sc":2,"id":18,"p":"A","txt":"What would you like to learn here?"},{"sc":2,"id":19,"p":"R","txt":"I’d like to learn how to use a test bench and read messages on the CAN bus. I’d also like to write a test report that another engineer can use to repeat my test."},{"sc":2,"id":20,"p":"A","txt":"You’d get plenty of practice. We record the results of every test. Thanks for coming in, Remzi."},{"sc":3,"id":21,"p":"R","txt":"We’ve decided to offer Asaf the engineering position. He found the cause of the false alarms and proved that the fan still worked when the temperature rose."},{"sc":3,"id":22,"p":"A","txt":"We’re offering Remzi the summer internship. He used a multimeter to track down a loose wire and worked with his partner to test the circuit again. That’s how we work in our lab."}];
+const pronounce=["Gud morning, Asaf. Velkım tu Voult-Drayv Otımoutiv İlektroniks. Aym dı hayıring menıcır. Vi dizayn betıri me-nıc-mınt sistımz for ilektrik vii-ıkılz. Vir luking for ın ilektroniks en-cı-niır tu divelıp kıntrol softver end ı samır intörn tu help test aur sörkıts.","Gud morning. Tenks for invayting mii. Aym Asaf, end ay hev ı digrii in ilektrikıl end ilektroniks en-cı-niıring. Aym hiır for di en-cı-niıring pızişın.","Kud yu tel mii ıbaut ı pracekt yu vörkt on end yor roul in it?","For may faynıl pracekt, tuu klesmeyts end ay bilt ı betıri me-nıc-mınt sistım. Ay rout dı softver for dı maykro-kın-trolır. İt red dı betıri temprıçır, kıntrold ı kuuling fen end sent deyta tu ı displey ouvır dı Ken bas.","Did eniting gou rong düring testing?","Yes. Evri taym vi sviçt on di invörtır, ı temprıçır vorning ıpiırd on dı displey. Dı fen startıd, bat ı seprıt tır-ma-mı-tır şoud nou çeync.","Hau did yu faynd aut vat vız kozing dı vorning?","Ay çekt dı sensır signıl vid ın ı-si-lı-skoup. Ay so şort voultıc spayks venevır di invörtır vız raning. Dı softver vız riiding douz spayks ez ı rayz in temprıçır.","Hau did yu fiks it?","Ay edıd ı rizistır end ı kıpesıtır tu filtır aut dı noyz. Den ay ripiitıd dı test. Dı fols ılarmz stopt. Ay olsou testıd dı sensır et ı hayır temprıçır tu meyk şur dı fen stil startıd ven it şud.","Det lest çek iz importınt. Tenks, Asaf. Viil bii in taç suun.","Gud morning, Remzi. Ay liid dı test tiim et Voult-Drayv. Vat meyd yu ıplay for aur samır intörnşip?","Gud morning. Aym Remzi, ı törd-yiır ilektrikıl end ilektroniks en-cı-niıring stuudınt. Ay incoy bilding sörkıts, bat ayv ounli testıd dem in dı yu-ni-vör-sı-ti leb. Ayd layk tu sii hau yor tiim çeks ı sörkıt bifor it gouz intu ın ilektrik kar.","Viç leb pracekt pripeırd yu best for det kaynd ıv vörk?","İn aur maykro-prasesırz leb, may partnır end ay bilt ın otımetik nayt layt. May partnır bilt dı sörkıt, end ay rout dı koud in Sii. Dı maykro-kın-trolır red ı layt sensır end sviçt on ın El-İi-Dii ven dı ruum gat dark.","Vat hepınd ven yu testıd it?","Di El-İi-Dii flikırd andır stedi layt. Ay çekt dı kınekşınz vid ı malti-mii-tır end faund ı luus graund vayır. Eftır ay fikst it, vi testıd dı sörkıt ıgen. Dis taym, di El-İi-Dii ounli keym on in dı dark.","Vat vud yu layk tu lörn hiır?","Ayd layk tu lörn hau tu yuuz ı test benç end riid mesıcız on dı Ken bas. Ayd olsou layk tu rayt ı test riport det ınadır en-cı-niır ken yuuz tu ripiit may test.","Yud get plenti ıv prektıs. Vi rikord dı rizalts ıv evri test. Tenks for kaming in, Remzi.","Viiv disaydıd tu ofır Asaf di en-cı-niıring pızişın. Hi faund dı koz ıv dı fols ılarmz end pruuvd det dı fen stil vörkt ven dı temprıçır rouz.","Vir ofıring Remzi dı samır intörnşip. Hi yuuzd ı malti-mii-tır tu trek daun ı luus vayır end vörkt vid hiz partnır tu test dı sörkıt ıgen. Dets hau vi vörk in aur leb."];
 const names={R:'Remzi',A:'Asaf'},titles=['','Mühendis mülakatı','Stajyer mülakatı','İşe alım kararları'];
 const pad=n=>String(n).padStart(2,'0'),fmt=n=>pad(Math.floor(n/60))+':'+pad(Math.floor(n%60));
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('suflor2.'+k))??d}catch{return d}},set=(k,v)=>{try{localStorage.setItem('suflor2.'+k,JSON.stringify(v))}catch{}};
@@ -249,7 +333,7 @@ function showList(scroll=false){
   for(let s of a.filter(s=>s.sc===sc)){
    let c=chosen(s),line=document.createElement('div');line.className='clip'+(s===cur?' current':'');
    line.innerHTML='<button class="line"><i>'+pad(s.id)+'</i><span></span></button>'+(c?'<button class="saved" title="Çekimi izle" aria-label="Çekimi izle">'+icon('check')+'</button>':'<time>'+Math.ceil(s.txt.split(' ').length*60/wpm)+' sn</time>');
-   line.querySelector('span').textContent=s.txt;line.title=role(s)+' · '+s.txt;
+   line.querySelector('span').textContent=viewMode==='tr'?pronounce[s.id-1]:s.txt;line.title=role(s)+' · '+s.txt;
    line.firstChild.onclick=()=>go(s);if(c)line.lastChild.onclick=()=>{go(s);review()};
    line.querySelectorAll('button').forEach(b=>b.disabled=busy());list.append(line);
   }
@@ -296,42 +380,76 @@ bind('prev',()=>step(-1));bind('next',()=>step(1));
 
 let packing=false,initialized=false;
 const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+let chunksTR=[],rowStart=[],viewMode='both',widthMode=get('wideMode','wide');
+const requestedMode=new URLSearchParams(location.search).get('mod');
+viewMode=({okunus:'tr',ikisi:'both',ingilizce:'en'})[requestedMode]||get('readMode','both');
+if(!['tr','both','en'].includes(viewMode))viewMode='both';
+if(!['normal','wide','max'].includes(widthMode))widthMode='wide';
+$('widthMode').value=widthMode;
 function layout(){
+ const anchor=(rowStart[idx]||0)+elapsed*wpm/60000;
  document.documentElement.style.setProperty('--fs',font+'px');
  $('fontVal').textContent=font;$('speedVal').textContent=wpm+' kel/dk';
+ for(let b of all('#readModes button'))b.setAttribute('aria-pressed',String(viewMode===b.dataset.mode));
+ $('lines').classList.toggle('both',viewMode==='both');
+ document.body.classList.toggle('widest',widthMode==='max');
  let st=getComputedStyle($('lines')),size=parseFloat(st.fontSize);ctx.font='600 '+size+'px '+st.fontFamily;
- let max=Math.min(550,innerWidth-30,innerWidth>850?innerWidth-340:innerWidth-30,size*14);
- let words=cur.txt.split(' '),lines=[],line='';
- for(let w of words){
-  let t=(line?line+' ':'')+w;
-  if(line&&(ctx.measureText(t).width>max||(/[.!?]$/.test(line)&&line.split(' ').length>=2))){lines.push(line);line=w}else line=t
- }if(line)lines.push(line);
- for(let i=lines.length-1;i>0;i--){
-  let a=lines[i-1].split(' '),b=lines[i].split(' ');
-  while(a.length>3&&(b.length===1||/^(a|an|the|to|and|my|our|for|with|in|at|of|a|your|on|from)$/i.test(a.at(-1)))&&ctx.measureText(a.at(-1)+' '+b.join(' ')).width<max&&!/[.!?]$/.test(a.at(-1)))b.unshift(a.pop());
-  lines[i-1]=a.join(' ');lines[i]=b.join(' ')
+ let full=document.documentElement.clientWidth;
+ let room=full-(full>1230?455:full>850?294:20);
+ let max=widthMode==='max'?full-24:widthMode==='wide'?Math.min(1240,room):Math.min(size*14,550,room*.78);
+ let en=cur.txt.split(' '),tr=pronounce[cur.id-1].split(' '),n=en.length;
+ const width=(i,j)=>Math.max(ctx.measureText(en.slice(i,j).join(' ')).width,ctx.measureText(tr.slice(i,j).join(' ')).width);
+ chunks=[];chunksTR=[];rowStart=[];
+ let start=0;
+ while(start<n){
+  let end=start+1;
+  while(end<n&&width(start,end+1)<=max)end++;
+  if(end<n){
+   const min=Math.ceil((end-start)*.70);
+   for(let j=end;j>=start+min;j--){if(/[?.!]$/.test(en[j-1])){end=j;break}}
+   while(end-start>=4&&!/[.!?]$/.test(en[end-1])&&(end===n-1||/^(a|an|the|to|and|my|our|for|with|in|at|of|your|on|from)$/i.test(en[end-1])))end--;
+  }
+  rowStart.push(start);chunks.push(en.slice(start,end).join(' '));chunksTR.push(tr.slice(start,end).join(' '));start=end
  }
- chunks=lines;
- $('lines').style.transform='scaleX('+Math.min(1,max/Math.max(...chunks.map(t=>ctx.measureText(t).width)))+')';
- $('script').style.width=(max+15)+'px';place();
- idx=Math.min(idx,chunks.length-1);paint()
+ $('script').style.width=(max+12)+'px';place();
+ idx=0;while(idx+1<rowStart.length&&rowStart[idx+1]<=anchor+0.00001)idx++;
+ elapsed=Math.max(0,(anchor-rowStart[idx])*60000/wpm);paint()
 }
+function changeMode(v){
+ viewMode=v;set('readMode',v);
+ try{let u=new URL(location.href);if(u.searchParams.has('mod')){u.searchParams.set('mod',({tr:'okunus',en:'ingilizce',both:'ikisi'})[v]);history.replaceState(null,'',u.href)}}catch{}
+ layout();showList()
+}
+for(let b of all('#readModes button'))b.onclick=()=>changeMode(b.dataset.mode);
+$('widthMode').onchange=e=>{widthMode=e.target.value;set('wideMode',widthMode);layout();e.target.blur()};
 function place(){
  let span=Math.max(0,(innerWidth-$('script').offsetWidth)/2-4);
  $('script').style.transform='translateX('+span*offset/100+'px)';$('pos').value=offset;
  if(innerWidth>850){
  let b=$('script').getBoundingClientRect();
  document.querySelector('.brand').style.visibility=b.left<document.querySelector('.brand').getBoundingClientRect().right?'hidden':'';
- document.querySelector('.tools').style.visibility=b.right>document.querySelector('.tools').getBoundingClientRect().left?'hidden':''
+ const overlap=b.right>document.querySelector('.tools').getBoundingClientRect().left;document.querySelector('.tools').style.visibility=overlap?'hidden':'';$('mobile').style.display=overlap?'flex':'none'
  }
 }
 function showDemo(){
- let e=$('demoText');e.replaceChildren(...chunks.map((t,i)=>{let node=document.createElement(i===idx?'strong':'span');node.textContent=t+' ';return node}));
+ const e=$('demoText');e.replaceChildren();
+ chunks.forEach((t,i)=>{
+  const unit=document.createElement('span'),piece=document.createElement(i===idx?'strong':'span');
+  piece.lang=viewMode==='en'?'en':'tr';piece.textContent=(viewMode==='en'?t:chunksTR[i])+' ';unit.append(piece);
+  if(viewMode==='both'){unit.className='unit';let hint=document.createElement('span');hint.className='hint';hint.lang='en';hint.textContent=t;unit.append(hint)}
+  e.append(unit)
+ });
  let s=e.querySelector('strong');if(s)e.scrollTop+=s.getBoundingClientRect().top-e.getBoundingClientRect().top-e.offsetHeight*.4
 }
 function paint(){
  if(mode==='demo'&&!stream)showDemo();
- Array.from($('lines').children).forEach((e,i)=>e.textContent=chunks[idx+i]||'');
+ const rows=Array.from($('lines').children);
+ rows.forEach((e,i)=>{
+  let lang=viewMode==='both'?(i===1?'en':'tr'):viewMode;
+  let k=idx+(viewMode==='both'?(i===2?1:0):i);
+  e.textContent=(lang==='tr'?chunksTR:chunks)[k]||'';e.lang=lang;
+  e.style.transform='';if(e.clientWidth&&e.scrollWidth>e.clientWidth)e.style.transform='scaleX('+(e.clientWidth-4)/e.scrollWidth+')';
+ });
  $('meterPos').textContent=(idx+1)+' / '+chunks.length;
  $('back').disabled=!idx;$('forward').disabled=idx===chunks.length-1;
  $('slower').disabled=wpm<=55;$('faster').disabled=wpm>=190;$('larger').disabled=font>=52;$('smaller').disabled=font<=20;
@@ -348,7 +466,7 @@ bind('flow',()=>{auto=!auto;flowLabel();toast(auto?'Otomatik akış açık':'Yaz
 bind('back',()=>shift(-1));bind('forward',()=>shift(1));bind('rewind',()=>{toast('');reset()});
 for(let [id,n] of [['slower',-5],['faster',5]])bind(id,()=>{let old=wpm;wpm=Math.min(190,Math.max(55,wpm+n));elapsed*=old/wpm;set('wpm',wpm);$('speedVal').textContent=wpm+' kel/dk';paint();showList()});
 for(let [id,n] of [['smaller',-2],['larger',2]])bind(id,()=>{
- let seen=chunks.slice(0,idx).join(' ').length;font=Math.min(52,Math.max(20,font+n));set('font',font);layout();idx=0;while(idx<chunks.length-1&&chunks.slice(0,idx+1).join(' ').length<=seen)idx++;elapsed=0;paint()});
+ font=Math.min(52,Math.max(20,font+n));set('font',font);layout()});
 let drag=null;
 function move(x){offset=Math.min(100,Math.max(-100,Math.round(x)));place();set('offset',offset)}
 $('script').onpointerdown=e=>{drag=[e.clientX,offset];$('script').setPointerCapture(e.pointerId)};
@@ -540,7 +658,7 @@ bind('downloads',async()=>{
  finally{packing=false;showList()}
 });
 document.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return;
+ if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return;
  let act={Space:'record',ArrowLeft:'prev',ArrowRight:'next',ArrowUp:'back',ArrowDown:'forward',Home:'rewind',KeyP:'flow',KeyR:'rehearse',KeyF:'full'}[e.code];
  if(!act)return;e.preventDefault();if(e.repeat)return;
  if(act==='full')fullscreen();else $(act).click()
