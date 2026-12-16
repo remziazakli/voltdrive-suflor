@@ -219,12 +219,24 @@ body.widest #script{cursor:default}
  #rail .railhead .pair{display:none}
 }
 
+
+#lines .phrase{flex:none;white-space:pre;display:block}
+#lines .word,#demoText .word{display:inline-block;vertical-align:baseline;min-height:0;padding:0;margin:0;border:none;background:none;border-radius:.13em;letter-spacing:inherit;line-height:inherit;font:inherit;color:inherit;transition:none;transform:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#lines .word[aria-pressed=true],#demoText .word[aria-pressed=true]{color:#c1f978;box-shadow:inset 0 -0.06em #b5ed7185;background:#b2fa6d12}
+#lines .word[aria-pressed=true][lang=en],#demoText .word[aria-pressed=true][lang=en]{color:#a6dbff;box-shadow:inset 0 -0.06em #89c5ef99;background:#70b9f31a}
+@media(hover:hover){
+ #lines .word:hover,#demoText .word:hover{background:#ffffff1e;color:#fff;box-shadow:inset 0 -0.06em #c1f978}
+}
+#lines .word:focus-visible,#demoText .word:focus-visible{outline-offset:0}
+#script.moving .word{cursor:grabbing}
+#clearWords{margin-top:14px;width:100%;white-space:normal}
+#demoText .word{touch-action:pan-y}
 </style></head>
 <body>
 <div class="top">
 <div class="brand flex"><div class="logo"><i data-i="logo"></i></div><div><b>Suflör</b><small>VoltDrive Mülakatı</small></div></div>
 <div class="tools flex"><button class="help ico" title="Kullanım ve kısayollar" aria-label="Yardım"><i data-i="help"></i></button><button class="settings ico" title="Kamera ve mikrofon ayarları" aria-label="Ayarlar"><i data-i="tune"></i></button><button class="fs" title="Tam ekran (F)"><i data-i="expand"></i><span>Tam ekran</span></button></div>
-<div id="script" title="Kamera hizasına taşımak için sürükle. Ortalamak için çift tıkla."><div id="needle"></div><div id="lines" lang="en"><div></div><div></div><div></div></div></div>
+<div id="script" title="Bir kelimeye dokunarak okunuşunu değiştir. Hizalamak için sürükle."><div id="needle"></div><div id="lines" lang="en"><div></div><div></div><div></div></div></div>
 <div id="track"><div id="fill"></div></div>
 </div>
 <div id="bar" class="flex">
@@ -247,7 +259,7 @@ body.widest #script{cursor:default}
 <span id="scene" class="badge"></span></div>
 <div id="empty">
 <div id="camArt"><i data-i="cam"></i><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
-<h2 id="emptyTitle">Çekime hazırlan</h2><p id="emptyTip">Kamera ve mikrofona izin ver. Yazılar videoya girmez.</p>
+<h2 id="emptyTitle">Çekime hazırlan</h2><p id="emptyTip">Yukarıda bir kelimeye dokun, okunuşunu gör. Yazılar videoya girmez.</p>
 <button class="green" id="open"><i data-i="cam"></i>Kamerayı aç</button>
 </div>
 <div id="demoText" lang="en" hidden></div><div id="count" hidden></div>
@@ -272,6 +284,7 @@ body.widest #script{cursor:default}
 </main>
 <dialog id="manual"><div class="pair"><h2>Nasıl çekilir?</h2><button class="clear ico dismiss" aria-label="Kapat"><i data-i="x"></i></button></div>
 <p><strong>1. Adını seç.</strong> Her oyuncunun 11 repliği var. Her replik ayrı kaydedilir. Sahne değiştiğinde ekrandaki rolü kontrol et.</p>
+<p><strong>Kelime seçimi.</strong> İngilizce modunda zorlandığın kelimeye dokun. Sadece seçtiğin kelime Türkçe harflerle yeşil görünür. Tekrar dokunarak eski hâline dönebilirsin. Türkçe okunuş modunda dokunursan o kelimenin İngilizcesini görürsün. Seçimler bu tarayıcıda saklanır. Ayarlardan o repliğin seçimlerini sıfırlayabilirsin.</p>
 <p><strong>2. Kamerayı hizala.</strong> Tam ekrana geç. Yeşil işareti kameranın altına getirmek için yazıyı yatay sürükle. Çift tıklayarak ortalayabilirsin. Satıra daha çok kelime sığdırmak için Tam genişlik seçeneğini kullan. Ön izleme aynalıdır. Kayıt düz çıkar.</p>
 <p><strong>3. Prova yap.</strong> Üstteki satırı oku. Türkçe okunuş, İngilizce telaffuzu Türkçe harflerle yaklaşık olarak gösterir. İkisi seçeneğinde okunuşun altında İngilizce metni görürsün. Çekimde bu iki satırdan yalnızca birini seslendir. Hızı kelime/dakika olarak ayarla. P ile yazıyı duraklatabilirsin. ↑ ve ↓ satır değiştirir. Yazı dursa bile kayıt sürer.</p>
 <p><strong>4. Kayıt başlat.</strong> Üç saniyelik sayımdan sonra konuş. Son sözünden sonra bir saniye bekle ve Boşluk tuşuyla bitir. İlk çekimi izleyerek mikrofonunu kontrol et.</p>
@@ -283,6 +296,7 @@ body.widest #script{cursor:default}
 <label for="camera">Kamera</label><select id="camera"></select><label for="microphone">Mikrofon</label><select id="microphone"></select>
 <p>Aygıt adlarını görmek için önce kamerayı aç. Hedef görüntü 1280 × 720, 30 kare/sn. Tarayıcı desteklerse MP4 kaydedilir.</p>
 <label for="pos">Yazının yatay konumu</label><div class="flex"><input class="grow" type="range" min="-100" max="100" value="0" id="pos" style="accent-color:var(--hi)"><button id="center">Ortala</button></div>
+<button id="clearWords">Bu replikteki kelime seçimlerini sıfırla</button>
 <div class="row"><button class="help">Yardım</button><button class="green" id="apply">Uygula</button></div></dialog>
 <dialog id="review"><div class="pair"><h2 id="reviewTitle">Çekim</h2><button class="clear ico dismiss" aria-label="Kapat"><i data-i="x"></i></button></div>
 <select id="take" aria-label="Çekim seç"></select><video id="playback" controls playsinline></video>
@@ -431,12 +445,51 @@ function place(){
  const overlap=b.right>document.querySelector('.tools').getBoundingClientRect().left;document.querySelector('.tools').style.visibility=overlap?'hidden':'';$('mobile').style.display=overlap?'flex':'none'
  }
 }
+const wordMap=script.map((s,i)=>({en:s.txt.split(' '),tr:pronounce[i].split(' ')}));
+const selections=new Set(get('wordChoices517',[]));
+function tagFor(lang,index){return cur.id+'.'+lang+'.'+index}
+function fillWords(container,k,lang){
+ container.replaceChildren();
+ if(k>=chunks.length)return;
+ const data=wordMap[cur.id-1],other=lang==='en'?'tr':'en';
+ const end=rowStart[k+1]??data.en.length;
+ const fragment=document.createDocumentFragment();
+ for(let i=rowStart[k];i<end;i++){
+  if(i!==rowStart[k])fragment.append(' ');
+  const btn=document.createElement('button'),key=tagFor(lang,i),on=selections.has(key);
+  btn.type='button';btn.className='word';btn.dataset.key=key;
+  btn.lang=on?other:lang;btn.textContent=data[btn.lang][i];
+  btn.setAttribute('aria-pressed',String(on));
+  btn.title=(on?lang:other)==='tr'?'Okunuşu göster':'İngilizcesini göster';
+  fragment.append(btn)
+ }
+ container.append(fragment)
+}
+function saveChoices(){
+ set('wordChoices517',Array.from(selections));paint()
+}
+function toggleOne(e){
+ const word=e.target.closest('.word');if(!word)return;
+ if(ignoreClick&&e.detail){ignoreClick=false;return}
+ const key=word.dataset.key;
+ if(!key.startsWith(cur.id+'.'))return;
+ const parent=word.closest('#lines,#demoText');
+ if(selections.has(key))selections.delete(key);else selections.add(key);
+ saveChoices();
+ if(!e.detail)parent.querySelector('[data-key="'+key+'"]')?.focus({preventScroll:true})
+}
+$('lines').addEventListener('click',toggleOne);
+$('demoText').addEventListener('click',toggleOne);
+bind('clearWords',()=>{
+ for(const key of selections)if(key.startsWith(cur.id+'.'))selections.delete(key);
+ saveChoices();$('prefs').close();toast('Bu repliğin kelime seçimleri sıfırlandı.',1800)
+});
 function showDemo(){
  const e=$('demoText');e.replaceChildren();
  chunks.forEach((t,i)=>{
   const unit=document.createElement('span'),piece=document.createElement(i===idx?'strong':'span');
-  piece.lang=viewMode==='en'?'en':'tr';piece.textContent=(viewMode==='en'?t:chunksTR[i])+' ';unit.append(piece);
-  if(viewMode==='both'){unit.className='unit';let hint=document.createElement('span');hint.className='hint';hint.lang='en';hint.textContent=t;unit.append(hint)}
+  piece.lang=viewMode==='en'?'en':'tr';fillWords(piece,i,piece.lang);unit.append(piece,' ');
+  if(viewMode==='both'){unit.className='unit';let hint=document.createElement('span');hint.className='hint';hint.lang='en';fillWords(hint,i,'en');unit.append(hint)}
   e.append(unit)
  });
  let s=e.querySelector('strong');if(s)e.scrollTop+=s.getBoundingClientRect().top-e.getBoundingClientRect().top-e.offsetHeight*.4
@@ -447,8 +500,8 @@ function paint(){
  rows.forEach((e,i)=>{
   let lang=viewMode==='both'?(i===1?'en':'tr'):viewMode;
   let k=idx+(viewMode==='both'?(i===2?1:0):i);
-  e.textContent=(lang==='tr'?chunksTR:chunks)[k]||'';e.lang=lang;
-  e.style.transform='';if(e.clientWidth&&e.scrollWidth>e.clientWidth)e.style.transform='scaleX('+(e.clientWidth-4)/e.scrollWidth+')';
+  e.lang=lang;const phrase=document.createElement('span');phrase.className='phrase';fillWords(phrase,k,lang);e.replaceChildren(phrase);
+  if(e.clientWidth&&phrase.offsetWidth>e.clientWidth)phrase.style.transform='scaleX('+(e.clientWidth-4)/phrase.offsetWidth+')';
  });
  $('meterPos').textContent=(idx+1)+' / '+chunks.length;
  $('back').disabled=!idx;$('forward').disabled=idx===chunks.length-1;
@@ -467,12 +520,21 @@ bind('back',()=>shift(-1));bind('forward',()=>shift(1));bind('rewind',()=>{toast
 for(let [id,n] of [['slower',-5],['faster',5]])bind(id,()=>{let old=wpm;wpm=Math.min(190,Math.max(55,wpm+n));elapsed*=old/wpm;set('wpm',wpm);$('speedVal').textContent=wpm+' kel/dk';paint();showList()});
 for(let [id,n] of [['smaller',-2],['larger',2]])bind(id,()=>{
  font=Math.min(52,Math.max(20,font+n));set('font',font);layout()});
-let drag=null;
+let drag=null,ignoreClick=false;
 function move(x){offset=Math.min(100,Math.max(-100,Math.round(x)));place();set('offset',offset)}
-$('script').onpointerdown=e=>{drag=[e.clientX,offset];$('script').setPointerCapture(e.pointerId)};
-$('script').onpointermove=e=>{if(drag)move(drag[1]+(e.clientX-drag[0])*200/Math.max(20,innerWidth-$('script').offsetWidth-8))};
-$('script').onlostpointercapture=()=>drag=null;
-$('script').ondblclick=()=>move(0);$('pos').oninput=e=>move(+e.target.value);bind('center',()=>move(0));
+$('script').onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ ignoreClick=false;drag={x:e.clientX,y:e.clientY,offset,id:e.pointerId}
+};
+window.addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ if(!ignoreClick&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;
+ if(!ignoreClick){ignoreClick=true;$('script').classList.add('moving');$('script').setPointerCapture(e.pointerId)}
+ if(widthMode!=='max')move(drag.offset+(e.clientX-drag.x)*200/Math.max(20,innerWidth-$('script').offsetWidth-8))
+});
+function releaseDrag(e){if(!drag||e.pointerId!==drag.id)return;drag=null;$('script').classList.remove('moving');setTimeout(()=>{if(!drag)ignoreClick=false},0)}
+window.addEventListener('pointerup',releaseDrag);window.addEventListener('pointercancel',releaseDrag);
+$('script').ondblclick=e=>{if(!e.target.closest('.word'))move(0)};$('pos').oninput=e=>move(+e.target.value);bind('center',()=>move(0));
 window.addEventListener('resize',layout);
 function fullscreen(){try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>toast('Tam ekran için F11 tuşunu dene.'))}catch{toast('Tarayıcı tam ekranı desteklemiyor.')}}
 all('.fs').forEach(b=>b.onclick=fullscreen);
@@ -658,7 +720,7 @@ bind('downloads',async()=>{
  finally{packing=false;showList()}
 });
 document.addEventListener('keydown',e=>{
- if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return;
+ if((e.target.closest?.('.word')&&e.code==='Space')||e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return;
  let act={Space:'record',ArrowLeft:'prev',ArrowRight:'next',ArrowUp:'back',ArrowDown:'forward',Home:'rewind',KeyP:'flow',KeyR:'rehearse',KeyF:'full'}[e.code];
  if(!act)return;e.preventDefault();if(e.repeat)return;
  if(act==='full')fullscreen();else $(act).click()
